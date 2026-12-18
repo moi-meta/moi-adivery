@@ -1,0 +1,32 @@
+(import
+  moi/build
+  moi/view
+  moi/theme
+  moi-adivery:ads)
+
+(defstruct Page
+  [serial 0]
+  [request #f]
+  [message "Waiting for banner"])
+
+(defevent update [page event]
+  (on (native-view key kind data width height)
+    => (cond
+         [(equal? kind "size") page]
+         [else (Page-update page [message kind])]))
+  (on (request action)
+    => (let ([next (+ 1 page.serial)])
+         (Page-update page
+           [serial next]
+           [request (action next)])))
+  (else => page))
+
+(defview screen [page]
+  (view/themed theme/day
+    (view/stack :screen :center :center
+      (view/column :controls 10 :center
+        (view/label :message page.message)
+        (view/button :refresh "Retry" (list 'request ads/retry)))
+      (ads/dock :banner (build/setting "banner") page.request))))
+
+(view/run (Page-new) update screen)

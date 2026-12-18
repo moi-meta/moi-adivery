@@ -1,0 +1,38 @@
+{
+  "name": "moi-adivery",
+  "version": "0.1.0",
+  "native": {
+    "abi": 2,
+    "sdk": {
+      "min": "0.64.0",
+      "before": "1.0.0"
+    },
+    "targets": {
+      "android-arm64-v8a": {
+        "sources": [
+          "android/java/org/moi/adivery/AdiveryAds.java"
+        ]
+      },
+      "android-x86_64": {
+        "sources": [
+          "android/java/org/moi/adivery/AdiveryAds.java"
+        ]
+      }
+    },
+    "android": {
+      "views": {
+        "moi-adivery": "org.moi.adivery.AdiveryAds"
+      },
+      "maven": [
+        "com.adivery:sdk:4.10.0"
+      ],
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "metadata": {
+        "org.moi.adivery.APP_ID": "$adiveryAppId"
+      }
+    }
+  }
+}
