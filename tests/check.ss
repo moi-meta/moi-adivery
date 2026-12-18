@@ -15,6 +15,8 @@
   (define spec (json:parse (call-with-input-file "moi-package.json" get-string-all)))
   (define android (json:ref (json:ref spec "native") "android"))
   (expect (not (json:ref android "constraints")))
+  (expect (json:ref android "optionalClasses") =>
+    '#("com.mbridge.msdk.nativex.view.MBMediaView" "com.mbridge.msdk.video.bt.module.orglistener.g"))
   (expect (json:ref android "maven") => '#("com.adivery:sdk:4.10.0"))
   (expect (json:ref (json:ref android "metadata") "org.moi.adivery.APP_ID") => "$adiveryAppId")
   (for-each

@@ -1,10 +1,10 @@
 {
   "name": "moi-adivery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "native": {
     "abi": 2,
     "sdk": {
-      "min": "0.64.0",
+      "min": "0.65.0",
       "before": "1.0.0"
     },
     "targets": {
@@ -25,6 +25,10 @@
       },
       "maven": [
         "com.adivery:sdk:4.10.0"
+      ],
+      "optionalClasses": [
+        "com.mbridge.msdk.nativex.view.MBMediaView",
+        "com.mbridge.msdk.video.bt.module.orglistener.g"
       ],
       "permissions": [
         "android.permission.INTERNET",
