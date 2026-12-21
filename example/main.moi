@@ -4,21 +4,22 @@
   moi/theme
   moi-adivery:ads)
 
-(defstruct Page
-  [serial 0]
-  [request #f]
-  [message "Waiting for banner"])
+(defstruct Page {
+  .serial 0
+  .request #f
+  .message "Waiting for banner"
+})
 
 (defevent update [page event]
-  (on (native-view key kind data width height)
+  (on :native-view [key kind data width height]
     => (cond
-         [(equal? kind "size") page]
-         [else (Page-update page [message kind])]))
-  (on (request action)
-    => (let ([next (+ 1 page.serial)])
+         (when (equal? kind "size") => page)
+         (else => (Page-update page {.message kind}))))
+  (on :request [action]
+    => (let [next (+ 1 page.serial)]
          (Page-update page
-           [serial next]
-           [request (action next)])))
+           {.serial next
+             .request (action next)})))
   (else => page))
 
 (defview screen [page]

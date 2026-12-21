@@ -2,6 +2,8 @@
 
 Standard 320 × 50 dp Adivery banners for Android apps built with [moi 0.71.0](https://github.com/moi-meta/moi/tree/v0.71.0) or later in the 0.x series. This community adapter supports ARM64 and x86_64. It works independently of any store or billing library.
 
+The [sample app](example/main.moi) on `main` uses [moi 0.83.0 syntax](https://github.com/moi-meta/moi/blob/v0.83.0/docs/language.md). For older SDKs, use the matching package tag.
+
 The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-adivery/releases/tag/v0.2.0).
 
 ## R8 and SDK compatibility
