@@ -1,14 +1,16 @@
 # moi-adivery
 
-Standard 320 × 50 dp Adivery banners for Android apps built with [moi 0.71.0](https://github.com/moi-meta/moi/tree/v0.71.0) or later in the 0.x series. This community adapter supports ARM64 and x86_64. It works independently of any store or billing library.
+Use [moi-adivery 0.3.0](https://github.com/moi-meta/moi-adivery/tree/v0.3.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.2.1](https://github.com/moi-meta/moi-adivery/tree/v0.2.1) and its original pins.
 
-The [sample app](example/main.moi) on `main` uses [moi 0.83.0 syntax](https://github.com/moi-meta/moi/blob/v0.83.0/docs/language.md). For older SDKs, use the matching package tag.
+Standard 320 × 50 dp Adivery banners for Android apps built with [moi 0.85.0](https://github.com/moi-meta/moi/tree/v0.85.0) to 1.0.x. This community adapter supports ARM64 and x86_64. It works independently of any store or billing library.
+
+The [sample app](example/main.moi) on `main` uses [moi 0.85.0 syntax](https://github.com/moi-meta/moi/blob/v0.85.0/docs/language.md). For older SDKs, use the matching package tag.
 
 The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-adivery/releases/tag/v0.2.0).
 
 ## R8 and SDK compatibility
 
-Use 0.2.1 with moi 0.71.0 or later. The Android SDK 4.10.0 consumer rules omit two optional MBridge mediation types. This package declares those exact types in `native.android.optionalClasses` for standard Adivery banners. It does not install MBridge or disable other R8 checks. Recheck the exceptions when upgrading the vendor SDK.
+The Android SDK 4.10.0 consumer rules omit two optional MBridge mediation types. This package declares those exact types in `native.android.optionalClasses` for standard Adivery banners. It does not install MBridge or disable other R8 checks. Recheck the exceptions when upgrading the vendor SDK.
 
 Use 0.2.0 with moi 0.65.0 through 0.70.0. Projects on moi 0.64.0 can keep using 0.1.0. When upgrading moi, update this pin before the first optimized build.
 
@@ -17,13 +19,13 @@ Use 0.2.0 with moi 0.65.0 through 0.70.0. Projects on moi 0.64.0 can keep using 
 Copy the [example](example/) to a writable project directory. It declares an Android flavor named `myket`. Set `MOI_PUBLIC_ADIVERY_APP_ID` and `MOI_PUBLIC_ADIVERY_BANNER_ID` in your environment to the application ID and standard banner placement ID from the same Adivery profile. For development, use the [vendor's demo profile](https://github.com/adivery/adivery-android-sample/blob/master/app/src/main/java/com/adivery/sample/AdProfile.kt). Keep production identifiers out of source control. Both values are public in an APK.
 
 ```sh
-moi add moi-adivery@0.2.1 --flavor myket
+moi add moi-adivery@0.3.0 --flavor myket
 moi build . --flavor myket --target arm64-v8a --release --write-lock
 # Review the resolved dependencies and SHA-256 values.
 moi build . --flavor myket --target arm64-v8a --release --offline
 ```
 
-Repeat for `x86_64`. Commit both Maven locks to your app. [Sign the APK](https://github.com/moi-meta/moi/blob/v0.71.0/docs/distribution.md#signing) for installation. The public setting `adiveryAppId` becomes Android metadata named `org.moi.adivery.APP_ID`. The app passes the `banner` setting as the placement. Never substitute one ID for the other.
+Repeat for `x86_64`. Commit both Maven locks to your app. [Sign the APK](https://github.com/moi-meta/moi/blob/v0.85.0/docs/distribution.md#signing) for installation. The public setting `adiveryAppId` becomes Android metadata named `org.moi.adivery.APP_ID`. The app passes the `banner` setting as the placement. Never substitute one ID for the other.
 
 ## Render a banner
 
