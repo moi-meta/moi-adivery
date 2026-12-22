@@ -1,21 +1,61 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-adivery": {
       "banner": {
         "summary": "Place a 320 × 50 dp Adivery banner inline on Android. Pass a stable key, a banner placement ID and #f or a numbered retry. Configure adiveryAppId separately.",
         "returns": "A sized native view. Its parent controls spacing while loading.",
-        "example": "(@ :inline placement-id #f)"
+        "example": "(@ :inline placement-id #f)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "placement": {
+            "type": "string",
+            "description": "Banner placement ID assigned to this app."
+          },
+          "action": {
+            "type": "request or #f",
+            "description": "Pending command for this control. Pass #f when idle."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "dock": {
         "summary": "Mount a single Adivery banner at the bottom of the root stack. Pass the placement ID and #f or a retry. Resolve consent and entitlement before mounting.",
         "returns": "A dock marker that reserves space when loaded and detaches on pause.",
-        "example": "(@ :footer placement-id #f)"
+        "example": "(@ :footer placement-id #f)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Stable identity across renders."
+          },
+          "placement": {
+            "type": "string",
+            "description": "Banner placement ID assigned to this app."
+          },
+          "action": {
+            "type": "request or #f",
+            "description": "Pending command for this control. Pass #f when idle."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       },
       "retry": {
         "summary": "Request a fresh banner after a failure. Increase the positive integer on each explicit retry.",
         "returns": "A request to pass to banner or dock.",
-        "example": "(@ 1)"
+        "example": "(@ 1)",
+        "parameters": {
+          "serial": {
+            "type": "integer",
+            "description": "Increase this positive request number for each action."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
+        "since": "0.1.0"
       }
     }
   }
