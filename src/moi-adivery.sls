@@ -1,5 +1,5 @@
 (library (moi-adivery)
-  (export banner dock retry)
+  (export banner dock retry rewarded)
   (import (chezscheme)
           (prefix (moi view) view/)
           (prefix (moi json) json/))
@@ -13,15 +13,25 @@
       (error 'retry "expected a positive, increasing request number" serial))
     (make-request serial))
 
-  (define (settings placement action)
+  (define (unit placement)
     (unless (and (string? placement) (< 0 (string-length placement) 2049)
                  (not (exists char-whitespace? (string->list placement))))
-      (error 'banner "expected a nonempty banner placement ID without whitespace"))
+      (error 'adivery "expected a nonempty placement ID without whitespace"))
+    placement)
+  (define (settings placement action)
     (unless (or (not action) (request? action))
       (error 'banner "expected #f or an Adivery retry request"))
     (json/stringify
-      (json/object (cons "unit" placement)
+      (json/object (cons "unit" (unit placement))
                    (cons "serial" (if action (request-serial action) 0)))))
+
+  (define (rewarded key placement serial action owner)
+    (unless (memq action '(prepare show cancel)) (error 'rewarded "expected prepare, show or cancel"))
+    (view/native-service key "moi-adivery-reward"
+      (json/stringify (json/object (cons "unit" (unit placement))
+                                   (cons "serial" (request-serial (retry serial)))
+                                   (cons "action" (symbol->string action))))
+      owner))
 
   ;; Inline callers own layout and can collapse the slot while loading.
   (define (banner key placement action)

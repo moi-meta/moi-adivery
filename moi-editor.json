@@ -56,6 +56,35 @@
         },
         "platforms": "Android ARM64 and x86-64. Configure this provider in the matching app flavor.",
         "since": "0.1.0"
+      },
+      "rewarded": {
+        "summary": "Attach a rewarded ad to an existing owner. Prepare or show a placement, or cancel the current request. A show may follow prepare with the same serial. Use a fresh serial after a terminal reply.",
+        "returns": "The owner element. The native-service event carries the request number as text and prepared, earned, skipped, failed, cancelled or timeout.",
+        "example": "(@ :video unit 1 :prepare page)",
+        "parameters": {
+          "key": {
+            "type": "key",
+            "description": "Unique service identity."
+          },
+          "placement": {
+            "type": "string",
+            "description": "Rewarded placement ID, distinct from the banner."
+          },
+          "serial": {
+            "type": "integer",
+            "description": "Positive increasing request ID."
+          },
+          "action": {
+            "type": "symbol",
+            "description": "One of prepare, show or cancel."
+          },
+          "owner": {
+            "type": "element",
+            "description": "Keep mounted while the request runs."
+          }
+        },
+        "platforms": "Android ARM64 and x86-64.",
+        "since": "0.6.0"
       }
     }
   }

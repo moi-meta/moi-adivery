@@ -63,22 +63,23 @@ public final class AdiveryAds implements MoiView {
         } catch (JSONException ex) { fail("invalid-settings"); }
     }
 
+    static boolean configure(Activity owner) throws PackageManager.NameNotFoundException {
+        if (configured) return true;
+        Bundle meta = owner.getPackageManager().getApplicationInfo(
+            owner.getPackageName(), PackageManager.GET_META_DATA).metaData;
+        String id = meta == null ? null : meta.getString("org.moi.adivery.APP_ID");
+        if (id == null || id.trim().isEmpty()) return false;
+        Adivery.configure(owner.getApplication(), id);
+        configured = true;
+        return true;
+    }
+
     // Only configure when an eligible banner is actually mounted and resumed.
     private void start() {
         if (!resumed || !requested || activity == null || !channel.alive()) return;
         requested = false;
         try {
-            if (!configured) {
-                Bundle meta = activity.getPackageManager().getApplicationInfo(
-                    activity.getPackageName(), PackageManager.GET_META_DATA).metaData;
-                String appId = meta == null ? null : meta.getString("org.moi.adivery.APP_ID");
-                if (appId == null || appId.trim().isEmpty()) {
-                    fail("missing-app-id");
-                    return;
-                }
-                Adivery.configure(activity.getApplication(), appId);
-                configured = true;
-            }
+            if (!configure(activity)) { fail("missing-app-id"); return; }
             final AdiveryBannerAdView ad = new AdiveryBannerAdView(activity);
             current = ad;
             ad.setPlacementId(placement);

@@ -1,6 +1,10 @@
 (import (chezscheme) (moi test) (prefix (moi json) json:) (prefix (moi-adivery) provider/))
 
 (test "moi-adivery provider commands"
+  (let ([owner (provider/banner 'sample "placement" #f)])
+    (expect (provider/rewarded 'movie "unit" 1 'prepare owner))
+    (expect-raises condition? (provider/rewarded 'movie "unit" 0 'show owner))
+    (expect-raises condition? (provider/rewarded 'movie "unit" 1 'earn owner)))
   (expect (provider/banner 'sample "placement" #f))
   (expect (provider/dock 'sample "placement" (provider/retry 2)))
   (expect-raises condition? (provider/banner 'ad "" #f))

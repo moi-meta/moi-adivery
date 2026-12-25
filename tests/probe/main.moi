@@ -1,0 +1,14 @@
+(import
+  moi
+  moi/view
+  moi-adivery:ads)
+
+(defevent update [model event]
+  (on :native-service [:video "cancelled" "1"]
+    => (begin (moi/log-line "PASS cancelled reward") (+ model 1)))
+  (else => model))
+
+(view/run 0 update
+  (fn [model]
+    (ads/rewarded :video "test-only" 1 :cancel
+      (view/label :label (format "Cancelled ~a" model)))))
